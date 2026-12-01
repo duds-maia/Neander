@@ -9,6 +9,8 @@ O codigo que foi executado no Neander esta na pasta entrega com os arquivos prog
 
 ## Como executar
 
+Para fazer o clone do repositorio baixe o .zip do repositorio ou em alguma pasta do seu computador faça um **git clone {link do repositorio}**
+
 Com Python 3 e Tkinter instalados, na pasta do projeto:
 
 ```bash
