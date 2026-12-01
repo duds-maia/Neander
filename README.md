@@ -1,75 +1,55 @@
 # Simulador Neander
 
-INSTRUÇÕES DE USO
+Simulador didático do computador Neander em **Python** com interface **Tkinter**.
 
-DENTRO DO ARQUIVO link_do_video.txt, você encontrará o link do vídeo de demonstração do simulador Neander. O vídeo contém legendas em português, que podem ser ativadas para melhor compreensão.
+## Conteúdo da entrega
 
-Dentro do arquivo \entrega voce vai encontrar os dois arquivos com os programas a serem feitos no trabalho programa1.mem e programa2.mem.
+- `entrega/programa1.mem`: conta quantos dos três valores (endereços 128 a 130) são zero e grava o resultado no endereço 135.
+- `entrega/programa2.mem`: divisão inteira de A (128) por B (129), com o quociente no endereço 131.
+- `Relatorio_Neander.pdf`: código comentado e explicação.
+- `link_do_video.txt`: vídeo de demonstração ([YouTube](https://youtu.be/1iKSD_0HirU)). O áudio está baixo, então ative as legendas.
 
-Simulador didático do computador Neander, feito em **Python** com interface gráfica em **Tkinter**. Edite a memória, execute instruções passo a passo e acompanhe os registradores enquanto o programa roda.
+## Como executar
 
-[Primeiros passos](#primeiros-passos) · [Programas de exemplo](#programas-de-exemplo) · [Como usar](#como-usar) · [Instruções](#instruções)
-
----
-
-## Primeiros passos
-
-Com **Python 3** e **Tkinter** instalados, execute o comando abaixo em um terminal na pasta do projeto.
+Com Python 3 e Tkinter instalados, na pasta do projeto:
 
 ```bash
 python neander.py
 ```
 
-Se o sistema usa o comando `python3`, execute `python3 neander.py`.
+Use **Abrir** (<kbd>Ctrl</kbd>+<kbd>O</kbd>) para carregar um `.mem` e <kbd>F5</kbd> para executar. Os resultados aparecem na tabela **Dados**.
 
-## Programas de exemplo
-
-Use **Abrir** para carregar um dos arquivos `.mem` da pasta `entrega`. Pressione <kbd>F5</kbd> e confira o endereço de saída na tabela **Dados**. Os valores abaixo estão em decimal.
-
-| Arquivo | O que faz | Entradas do arquivo | Resultado |
-| --- | --- | --- | --- |
-| [`programa1.mem`](entrega/programa1.mem) | Conta quantos dos três valores são zero | `128` a `130` contêm `0`, `7` e `0` | `2` no endereço `135` |
-| [`programa2.mem`](entrega/programa2.mem) | Calcula o quociente da divisão inteira | `128` contém `25` e `129` contém `4` | `6` no endereço `131` |
-
-Ative as legendas ao assistir, pois o áudio está baixo. [Vídeo de demonstração](https://youtu.be/1iKSD_0HirU) · [Arquivo de legendas](entrega/legenda_video_neander.srt) · [Enunciado do trabalho](Enunciado_TP_ICC_2026-2%201.pdf)
-
-## Como usar
-
-### Editar a memória
-
-1. Dê um duplo clique em uma linha de **Programa** ou **Dados**. Com a linha selecionada, você também pode usar <kbd>Enter</kbd> ou <kbd>F2</kbd>.
-2. Digite um valor, como `32` ou `-1`, ou uma instrução, como `LDA 128` no modo **Dec**. Ao digitar a instrução completa, o simulador grava o código na linha atual e o operando na seguinte.
-3. Pressione <kbd>Enter</kbd> para gravar e selecionar o próximo endereço ou <kbd>Esc</kbd> para cancelar a edição.
-
-### Executar e acompanhar
-
-| Ação | Atalho | Efeito |
+| Arquivo | Entradas | Resultado |
 | --- | --- | --- |
-| Executar | <kbd>F5</kbd> | Inicia a execução contínua até o `HLT` ou uma interrupção. |
-| Passo | <kbd>F8</kbd> | Executa uma instrução. |
-| Parar | <kbd>F6</kbd> | Interrompe a execução. |
-| Reiniciar | <kbd>F9</kbd> | Zera o PC, o AC e os contadores, preservando a memória. |
-| Abrir / Salvar | <kbd>Ctrl</kbd> + <kbd>O</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd> | Carrega ou salva a memória em um arquivo `.mem`. |
-| Limpar memória | <kbd>Ctrl</kbd> + <kbd>N</kbd> | Zera as posições de memória após a confirmação. |
+| `programa1.mem` | 128 a 130 = `0`, `7`, `0` | `2` no endereço 135 |
+| `programa2.mem` | 128 = `25`, 129 = `4` | `6` no endereço 131 |
 
-- **Registradores** mostra o acumulador (**AC**), o contador de programa (**PC**) e os indicadores **N** (negativo) e **Z** (zero).
-- **Programa** destaca a próxima instrução em amarelo. **Dados** destaca em verde a posição escrita pela última instrução e mostra os valores em complemento de dois na coluna **Com sinal** (`255` aparece como `-1`).
-- Use **Velocidade** para ajustar o ritmo da execução e **Dec / Hex** para alternar entre decimal e hexadecimal.
+## Atalhos
+
+| Tecla | Ação |
+| --- | --- |
+| <kbd>F5</kbd> | Executar até o `HLT` |
+| <kbd>F8</kbd> | Executar uma instrução |
+| <kbd>F6</kbd> | Parar |
+| <kbd>F9</kbd> | Reiniciar (zera PC e AC, mantém a memória) |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Salvar memória em `.mem` |
+
+Para editar a memória, dê duplo clique em uma linha e digite um valor (`32`) ou uma instrução (`LDA 128`).
 
 ## Instruções
 
-A memória tem **256 endereços** (`0` a `255`), com **8 bits** por posição. As instruções com `end` ocupam duas posições consecutivas, uma para o código e outra para o endereço do operando. As demais ocupam uma posição.
+Memória de 256 endereços de 8 bits. Instruções com `end` ocupam 2 posições.
 
-| Instrução | Código decimal | Operação |
+| Instrução | Código | Operação |
 | --- | ---: | --- |
-| `NOP` | 0 | Avança sem alterar o acumulador. |
-| `STA end` | 16 | Grava o AC na memória no endereço `end`. |
-| `LDA end` | 32 | Carrega no AC o valor armazenado em `end`. |
-| `ADD end` | 48 | Soma ao AC o valor armazenado em `end`. |
-| `OR end` | 64 | Aplica OU bit a bit entre o AC e o valor armazenado em `end`. |
-| `AND end` | 80 | Aplica E bit a bit entre o AC e o valor armazenado em `end`. |
-| `NOT` | 96 | Inverte os bits do AC. |
-| `JMP end` | 128 | Salta para o endereço `end`. |
-| `JN end` | 144 | Salta para `end` se o AC estiver negativo (`N = 1`). |
-| `JZ end` | 160 | Salta para `end` se o AC for zero (`Z = 1`). |
-| `HLT` | 240 | Encerra a execução. |
+| `NOP` | 0 | Não faz nada |
+| `STA end` | 16 | Grava o AC em `end` |
+| `LDA end` | 32 | Carrega `end` no AC |
+| `ADD end` | 48 | AC = AC + `end` |
+| `OR end` | 64 | AC = AC OU `end` |
+| `AND end` | 80 | AC = AC E `end` |
+| `NOT` | 96 | Inverte os bits do AC |
+| `JMP end` | 128 | Salta para `end` |
+| `JN end` | 144 | Salta se AC < 0 |
+| `JZ end` | 160 | Salta se AC = 0 |
+| `HLT` | 240 | Encerra |
