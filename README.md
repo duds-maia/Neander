@@ -1,8 +1,6 @@
-# Simulador Neander
-
-Simulador didático do computador Neander em **Python** 
-
 ## Conteúdo da entrega
+
+O codigo que foi executado no Neander esta na pasta entrega com os arquivos programa1.mem e programa2.mem, foram os dois arquivos que foram gerados com a execução do programa mostrado no video do youtube que esta no arquivo link_do_video.txt com as intruções para acessar o video do youtube
 
 - `entrega/programa1.mem`: conta quantos dos três valores (endereços 128 a 130) são zero e grava o resultado no endereço 135.
 - `entrega/programa2.mem`: divisão inteira de A (128) por B (129), com o quociente no endereço 131.
