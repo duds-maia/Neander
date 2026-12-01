@@ -1,6 +1,6 @@
 # Simulador Neander
 
-Simulador didático do computador Neander em **Python** com interface **Tkinter**.
+Simulador didático do computador Neander em **Python** 
 
 ## Conteúdo da entrega
 
