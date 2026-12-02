@@ -1,6 +1,9 @@
 ## Conteúdo da entrega
 
+
 O codigo que foi executado no Neander esta na pasta entrega com os arquivos programa1.mem e programa2.mem, foram os dois arquivos que foram gerados com a execução do programa mostrado no video do youtube que esta no arquivo link_do_video.txt com as intruções para acessar o video do youtube
+
+Alem disso dentro da pasta entrega tem os arquivos programa1.asm e programa2.asm que sao os arquivos de codigo fonte que foram utilizados para gerar os arquivos .mem, e tambem o arquivo Relatorio_Neander.pdf que contem o codigo comentado e a explicacao do funcionamento do mesmo.
 
 - `entrega/programa1.mem`: conta quantos dos três valores (endereços 128 a 130) são zero e grava o resultado no endereço 135.
 - `entrega/programa2.mem`: divisão inteira de A (128) por B (129), com o quociente no endereço 131.
@@ -8,8 +11,6 @@ O codigo que foi executado no Neander esta na pasta entrega com os arquivos prog
 - `link_do_video.txt`: vídeo de demonstração ([YouTube](https://youtu.be/1iKSD_0HirU)). O áudio está baixo, então ative as legendas.
 
 ## Como executar
-
-Para fazer o clone do repositorio baixe o .zip do repositorio ou em alguma pasta do seu computador faça um **git clone {link do repositorio}**
 
 Com Python 3 e Tkinter instalados, na pasta do projeto:
 
